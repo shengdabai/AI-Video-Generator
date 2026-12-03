@@ -85,7 +85,7 @@ npm ci
 JWT_SECRET="$(openssl rand -hex 32)" DB_PATH=:memory: npm run dev
 ```
 
-Open `http://localhost:8000/health` to check the server. The example uses a temporary database; projects are lost when the process stops. Leave `GEMINI_API_KEY` unset to use structured fallback results. SMS is simulated. After each backend restart, open the app’s registration screen, enter a test phone number, and use the verification code from the local backend log to register before signing in. Keep the development server on a trusted network.
+Open `http://localhost:8000/health` to check the server. The example uses a temporary database; projects are lost when the process stops. Leave `GEMINI_API_KEY` unset to use structured fallback results. SMS is simulated. After restarting the backend, reload the app so it clears the expired session. On the Register tab, request a code with a test phone number. If the app returns to the Login tab while requesting the code, switch back to Register. Enter the same phone number, the code from the local backend log, and a test password. Registration signs you in automatically. Keep the development server on a trusted network.
 
 From the repository root in a second terminal:
 
@@ -226,7 +226,7 @@ npm ci
 JWT_SECRET="$(openssl rand -hex 32)" DB_PATH=:memory: npm run dev
 ```
 
-访问 `http://localhost:8000/health` 确认后端已启动。此命令使用内存数据库，停止进程后项目不会保留。不设置 `GEMINI_API_KEY` 时使用结构化示例。短信为模拟。每次重启后端后，先在应用的注册页填写测试手机号，从本机后端日志取验证码完成注册，再登录。只在可信网络中运行开发服务器。
+访问 `http://localhost:8000/health` 确认后端已启动。此命令使用内存数据库，停止进程后项目不会保留。不设置 `GEMINI_API_KEY` 时使用结构化示例。短信为模拟。重启后端后，重新加载应用，让应用清除失效的会话。在「注册」标签用测试手机号请求验证码。如果取码后回到「登录」标签，切回「注册」。填写同一手机号、本机后端日志里的验证码和测试密码。注册成功后会自动登录。只在可信网络中运行开发服务器。
 
 另开终端，从仓库根目录运行：
 
@@ -239,7 +239,7 @@ iOS 模拟器需要兼容 Expo SDK 57 的运行环境。开发默认 API 地址�
 
 ## 📖 使用流程
 
-1. 按快速开始用测试手机号注册，再登录。
+1. 按快速开始用测试手机号注册；成功后应用会自动登录。
 2. 在创建页用**一句话描述**你的视频。
 3. **查看 AI 增强后的提示词**,接受或微调。
 4. **拿到分镜**——场景被拆出时长、镜头与运镜。
