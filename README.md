@@ -66,7 +66,7 @@ Edited storyboards are persisted, but do not affect the demo clip. Native playba
 **Mobile (`/`, `/src`)**
 - React Native `0.86.3` + Expo `57`
 - TypeScript
-- Zustand (state) · TanStack React Query (data) · React Navigation `6`
+- Zustand (state) · TanStack React Query (data) · React Navigation `7`
 - NativeWind (Tailwind for RN) · Reanimated · Expo SecureStore / Video / Notifications
 
 **Backend (`/server`)**
@@ -77,7 +77,7 @@ Edited storyboards are persisted, but do not affect the demo clip. Native playba
 
 ## 🚀 Quick start
 
-Use Node.js 22, as in CI. Start with the backend; the local demo does not need a Gemini API key.
+Use Node.js 22.13.0 or a newer 22.x release. Start with the backend; the local demo does not need a Gemini API key.
 
 ```bash
 cd server
@@ -85,7 +85,7 @@ npm ci
 JWT_SECRET="$(openssl rand -hex 32)" DB_PATH=:memory: npm run dev
 ```
 
-Open `http://localhost:8000/health` to check the server. The example uses a temporary database; projects are lost when the process stops. Leave `GEMINI_API_KEY` unset to use structured fallback results. SMS is simulated: use test data and read the verification code from the local backend log. Keep the development server on a trusted network.
+Open `http://localhost:8000/health` to check the server. The example uses a temporary database; projects are lost when the process stops. Leave `GEMINI_API_KEY` unset to use structured fallback results. SMS is simulated. After each backend restart, open the app’s registration screen, enter a test phone number, and use the verification code from the local backend log to register before signing in. Keep the development server on a trusted network.
 
 From the repository root in a second terminal:
 
@@ -207,7 +207,7 @@ AI 视频生成器要填平它:你出想法,应用来「导演」。它把你的
 **移动端(`/`、`/src`)**
 - React Native `0.86.3` + Expo `57`
 - TypeScript
-- Zustand(状态)· TanStack React Query(数据)· React Navigation `6`
+- Zustand(状态)· TanStack React Query(数据)· React Navigation `7`
 - NativeWind(RN 版 Tailwind)· Reanimated · Expo SecureStore / Video / Notifications
 
 **后端(`/server`)**
@@ -218,7 +218,7 @@ AI 视频生成器要填平它:你出想法,应用来「导演」。它把你的
 
 ## 🚀 快速开始
 
-使用 CI 同款 Node.js 22，先启动后端。演示不需要 Gemini API Key。
+使用 Node.js 22.13.0 或更新的 22.x 版本，先启动后端。演示不需要 Gemini API Key。
 
 ```bash
 cd server
@@ -226,7 +226,7 @@ npm ci
 JWT_SECRET="$(openssl rand -hex 32)" DB_PATH=:memory: npm run dev
 ```
 
-访问 `http://localhost:8000/health` 确认后端已启动。此命令使用内存数据库，停止进程后项目不会保留。不设置 `GEMINI_API_KEY` 时使用结构化示例。短信为模拟，使用测试数据，从本机后端日志查看验证码。只在可信网络中运行开发服务器。
+访问 `http://localhost:8000/health` 确认后端已启动。此命令使用内存数据库，停止进程后项目不会保留。不设置 `GEMINI_API_KEY` 时使用结构化示例。短信为模拟。每次重启后端后，先在应用的注册页填写测试手机号，从本机后端日志取验证码完成注册，再登录。只在可信网络中运行开发服务器。
 
 另开终端，从仓库根目录运行：
 
@@ -239,7 +239,7 @@ iOS 模拟器需要兼容 Expo SDK 57 的运行环境。开发默认 API 地址�
 
 ## 📖 使用流程
 
-1. 用手机号 + 验证码**登录**。
+1. 按快速开始用测试手机号注册，再登录。
 2. 在创建页用**一句话描述**你的视频。
 3. **查看 AI 增强后的提示词**,接受或微调。
 4. **拿到分镜**——场景被拆出时长、镜头与运镜。
