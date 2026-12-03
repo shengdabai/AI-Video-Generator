@@ -1,6 +1,6 @@
 # ai-video-generator
 
-Describe a video in one line — AI (Gemini) enhances the prompt and generates a shot-by-shot storyboard. React Native + Expo app, TypeScript backend.
+Turn a one-line video idea into a shot-by-shot storyboard. The Expo app and TypeScript backend let you try the creation flow; the render queue returns a fixed sample clip rather than producing a new video. For a no-install UI preview, open [`demo/index.html`](demo/index.html) locally (the page requests Google Fonts), or use the [app quick start](#-quick-start).
 
 ## Business Context
 
@@ -64,9 +64,9 @@ Edited storyboards are persisted, but do not affect the demo clip. Native playba
 ## 🧱 Tech stack
 
 **Mobile (`/`, `/src`)**
-- React Native `0.73` + Expo `50`
+- React Native `0.86.3` + Expo `57`
 - TypeScript
-- Zustand (state) · TanStack React Query (data) · React Navigation `6`
+- Zustand (state) · TanStack React Query (data) · React Navigation `7`
 - NativeWind (Tailwind for RN) · Reanimated · Expo SecureStore / Video / Notifications
 
 **Backend (`/server`)**
@@ -77,38 +77,32 @@ Edited storyboards are persisted, but do not affect the demo clip. Native playba
 
 ## 🚀 Quick start
 
-### Backend
+Use Node.js 22.13.0 or a newer 22.x release. Start with the backend; the local demo does not need a Gemini API key.
 
 ```bash
 cd server
-npm install
-# Set GEMINI_API_KEY in your environment to enable real AI;
-# omit it to run with structured fallbacks.
-npm run dev      # starts on http://localhost:8000
+npm ci
+JWT_SECRET="$(openssl rand -hex 32)" DB_PATH=:memory: npm run dev
 ```
 
-Backend env (see `server/src/config/env.ts`): `PORT`, `JWT_SECRET`, `GEMINI_API_KEY`, `CORS_ORIGINS`, `DB_PATH`.
+Open `http://localhost:8000/health` to check the server. The example uses a temporary database; projects are lost when the process stops. Leave `GEMINI_API_KEY` unset to use structured fallback results. SMS is simulated. After restarting the backend, reload the app so it clears the expired session. On the Register tab, request a code with a test phone number. If the app returns to the Login tab while requesting the code, switch back to Register. Enter the same phone number, the code from the local backend log, and a test password. Registration signs you in automatically. Keep the development server on a trusted network.
 
-### Mobile app
+From the repository root in a second terminal:
 
 ```bash
-npm install
-npm start        # Expo dev server
-npm run ios      # or: npm run android / npm run web
+npm ci
+npm run ios
 ```
 
-App connects to `http://localhost:8000/api/v1` in dev mode.
+Use an iOS simulator with a compatible Expo SDK 57 runtime. The development default is `http://localhost:8000/api/v1`. On the standard Android emulator, `localhost` is the emulator itself: use `EXPO_PUBLIC_API_URL=http://10.0.2.2:8000/api/v1 npm run android`. A physical device needs a reachable backend address and compatible runtime; set `EXPO_PUBLIC_API_URL` to that address, including `/api/v1`. The queue returns a fixed sample clip, not a generated video.
 
 ### All project commands
 
-| Command | Purpose |
-|---|---|
-| `npm install` | Install project dependencies. |
-| `npm run dev` | tsx watch src/index.ts |
-| `npm start` | node dist/index.js |
-| `npm run build` | tsc |
-| `npm run lint` | eslint . --ext .ts,.tsx |
-| `npm run type-check` | tsc --noEmit for the Expo app (root). The backend has its own `tsconfig.json`: run `npm run type-check` inside `server/`. |
+| Directory | Commands | Purpose |
+|---|---|---|
+| Root | `npm test`, `npm run type-check`, `npm run lint` | App tests, types and lint. |
+| `server/` | `npm run dev`, `npm run build`, `npm start` | Run the development server, build, or start the compiled server. |
+| `server/` | `npm test`, `npm run type-check` | Server tests and types. Install root dependencies first because server tests also import the app store. |
 
 ## Operating Notes
 
@@ -158,7 +152,7 @@ Released under the MIT License. See [`LICENSE`](./LICENSE).
 
 # 🎥 AI 视频生成器
 
-> [English](#-ai-video-generator) | 中文
+> [English](#ai-video-generator) | 中文
 
 <p align="center">
   <img src="https://img.shields.io/github/last-commit/shengdabai/ai-video-generator" alt="最近提交">
@@ -211,9 +205,9 @@ AI 视频生成器要填平它:你出想法,应用来「导演」。它把你的
 ## 🧱 技术栈
 
 **移动端(`/`、`/src`)**
-- React Native `0.73` + Expo `50`
+- React Native `0.86.3` + Expo `57`
 - TypeScript
-- Zustand(状态)· TanStack React Query(数据)· React Navigation `6`
+- Zustand(状态)· TanStack React Query(数据)· React Navigation `7`
 - NativeWind(RN 版 Tailwind)· Reanimated · Expo SecureStore / Video / Notifications
 
 **后端(`/server`)**
@@ -224,31 +218,28 @@ AI 视频生成器要填平它:你出想法,应用来「导演」。它把你的
 
 ## 🚀 快速开始
 
-### 后端
+使用 Node.js 22.13.0 或更新的 22.x 版本，先启动后端。演示不需要 Gemini API Key。
 
 ```bash
 cd server
-npm install
-# 设置环境变量 GEMINI_API_KEY 以启用真实 AI;
-# 不设置则以结构化 fallback 运行。
-npm run dev      # 启动于 http://localhost:8000
+npm ci
+JWT_SECRET="$(openssl rand -hex 32)" DB_PATH=:memory: npm run dev
 ```
 
-后端环境变量(见 `server/src/config/env.ts`):`PORT`、`JWT_SECRET`、`GEMINI_API_KEY`、`CORS_ORIGINS`、`DB_PATH`。
+访问 `http://localhost:8000/health` 确认后端已启动。此命令使用内存数据库，停止进程后项目不会保留。不设置 `GEMINI_API_KEY` 时使用结构化示例。短信为模拟。重启后端后，重新加载应用，让应用清除失效的会话。在「注册」标签用测试手机号请求验证码。如果取码后回到「登录」标签，切回「注册」。填写同一手机号、本机后端日志里的验证码和测试密码。注册成功后会自动登录。只在可信网络中运行开发服务器。
 
-### 移动端
+另开终端，从仓库根目录运行：
 
 ```bash
-npm install
-npm start        # Expo 开发服务器
-npm run ios      # 或:npm run android / npm run web
+npm ci
+npm run ios
 ```
 
-开发模式下应用访问 `http://localhost:8000/api/v1`。
+iOS 模拟器需要兼容 Expo SDK 57 的运行环境。开发默认 API 地址为 `http://localhost:8000/api/v1`。标准 Android 模拟器的 `localhost` 指向模拟器本身，改用 `EXPO_PUBLIC_API_URL=http://10.0.2.2:8000/api/v1 npm run android`。真机需要兼容的运行环境，并将 `EXPO_PUBLIC_API_URL` 设为真机可访问、以 `/api/v1` 结尾的后端地址。演示队列只返回固定示例视频。
 
 ## 📖 使用流程
 
-1. 用手机号 + 验证码**登录**。
+1. 按快速开始用测试手机号注册；成功后应用会自动登录。
 2. 在创建页用**一句话描述**你的视频。
 3. **查看 AI 增强后的提示词**,接受或微调。
 4. **拿到分镜**——场景被拆出时长、镜头与运镜。
